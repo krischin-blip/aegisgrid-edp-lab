@@ -16,6 +16,11 @@ export class TelemetryBroker extends EventEmitter {
     /**
      * Receives and validates a sensor packet.
      */
+    /**
+ * Validates an incoming sensor packet and emits the correct telemetry event.
+ * @param {Object} packet - The sensor data received from the device.
+ */
+
     ingestPacket(packet) {
 
         // Check if packet is valid
