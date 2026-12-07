@@ -8,11 +8,22 @@ test("should forward telemetry successfully", async () => {
 
     const originalFetch = global.fetch;
 
-    global.fetch = async () => ({
+   global.fetch = async (url, options) => {
+    assert.equal(url, "https://example.com/telemetry");
+    assert.equal(options.method, "POST");
+
+    const sentData = JSON.parse(options.body);
+
+    assert.equal(sentData.sensorId, "SENSOR-1");
+    assert.equal(sentData.reading, 50);
+    assert.equal(sentData.unit, "C");
+
+    return {
         ok: true,
         status: 200,
         json: async () => ({ message: "Telemetry received" })
-    });
+    };
+};
 
     try {
         const response = await broker.forwardPacket(
