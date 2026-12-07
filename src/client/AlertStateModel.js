@@ -20,6 +20,13 @@ export class AlertStateModel extends EventTarget {
     }
 
     /**
+ * Creates an alert and dispatches an alert:triggered event.
+ * @param {string} incidentId - The incident identifier.
+ * @param {string} severity - The alert severity.
+ * @param {string} message - The alert message.
+ */
+
+    /**
      * Create and trigger a new alert.
      */
     triggerAlert(incidentId, severity, message) {
